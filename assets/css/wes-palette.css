@@ -1,10 +1,7 @@
-/* Wes Anderson palette widget (journals/wes-pallete). Uses the theme's tokens. */
-.wes { max-width: 38rem; }
-.wes-strip { display: flex; height: 5rem; margin-top: var(--sp-5); border-radius: var(--radius); overflow: hidden; }
+/* Wes Anderson palette widget (journals/wes-pallete). Uses the theme's palette colours. */
+.wes-strip { display: flex; height: 5rem; margin-top: 1.5rem; }
 .wes-strip:empty { display: none; }
 .wes-strip span { flex: 1; }
-.wes-movie { margin-top: var(--sp-2); font: italic var(--fs-sm)/var(--lh-ui) var(--sans); color: var(--pencil); }
-.wes-movie a { color: var(--ink); font-style: normal; font-weight: var(--fw-bold); text-decoration: none; }
-.wes-meanings p { margin-top: var(--sp-3); font-size: var(--fs-ui); line-height: var(--lh-ui); }
-.wes-meanings .swatch { display: inline-block; width: .8em; height: .8em; margin-right: .4em; border-radius: 50%; vertical-align: -.05em; outline: 1px solid color-mix(in oklab, var(--ink) 15%, transparent); }
-.wes-meanings code { font-size: .875em; color: var(--ink); }
+.wes-movie { margin: 0.5rem 0 1.5rem; color: var(--off-fg); }
+.wes-meanings p { margin: 0 0 0.75rem; }
+.wes-meanings .swatch { display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.5em; outline: 1px solid var(--muted); }

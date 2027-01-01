@@ -1,0 +1,21 @@
+{{ define "main" }}
+<h1>{{ .Params.headline | default site.Title }}</h1>
+{{ .Content }}
+{{- with .Params.actions }}
+<p class="actions">{{ range . }}<a href="{{ .url | relURL }}">{{ .label }}</a> {{ end }}</p>
+{{- end }}
+{{- with site.GetPage "/journals" }}
+<section aria-labelledby="journals">
+  <h2 id="journals">{{ .Title }}</h2>
+  {{ partial "post-list.html" (first 4 .RegularPages.ByDate.Reverse) }}
+  <p><a href="{{ .RelPermalink }}">All {{ lower .Title }} →</a></p>
+</section>
+{{- end }}
+{{- with .Params.signal }}
+<section aria-labelledby="signal">
+  <h2 id="signal">{{ .title }}</h2>
+  <p>{{ .text }}</p>
+  <p class="actions">{{ partial "contact-link.html" (dict "text" .label) }}</p>
+</section>
+{{- end }}
+{{ end }}

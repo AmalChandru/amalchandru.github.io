@@ -1,0 +1,56 @@
+/* Site additions to risotto. Colours come from the active palette (base00–base0F). */
+
+/* dark scrollbars and form controls, to match the dark palette */
+:root { color-scheme: dark; }
+
+/* secondary text and code: mocha's base04 is too dim to read, so use Catppuccin's "subtext0" */
+:root { --off-fg: #a6adc8; }
+
+/* room at the screen edge: the body panel bleeds 1rem past its box */
+body { margin: 0; padding: 0 1rem; }
+.meta { color: var(--off-fg); }
+:is(a, button):focus-visible { outline: 2px solid var(--hover); outline-offset: 2px; }
+
+/* "./" before menu items: the theme uses ::marker content, which Safari ignores */
+.main-nav__item { display: block; }
+.main-nav__item::before { content: "./"; color: var(--muted); }
+.about__logo { margin-right: 0.5rem; }
+
+/* aligned rows of posts */
+.posts { padding: 0; list-style: none; }
+.posts li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); }
+@media (max-width: 30rem) {
+  .posts li { grid-template-columns: minmax(0, 1fr); margin-bottom: 0.75rem; }
+}
+
+/* [bracketed] calls to action */
+.actions { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.actions a::before { content: "["; }
+.actions a::after { content: "]"; }
+
+.button { padding: 0.25rem 0.75rem; border: 1px solid var(--off-fg); background: var(--inner-bg); color: var(--fg); font: inherit; cursor: pointer; }
+.button:hover { border-color: var(--hover); color: var(--hover); }
+
+/* images */
+figure { margin: 0 0 1.5rem; }
+figure img { display: block; }
+figcaption { margin-top: 0.5rem; color: var(--off-fg); }
+
+/* code blocks */
+.code { position: relative; }
+.code-title { margin: 0; padding: 0.5rem 1.5rem 0; background: var(--inner-bg); color: var(--off-fg); }
+.copy { position: absolute; top: 0.25rem; right: 0.25rem; padding: 0 0.5rem; font-size: 0.875rem; opacity: 0; }
+.code:hover .copy, .copy:focus-visible { opacity: 1; }
+@media (hover: none) { .copy { opacity: 1; } }
+.chroma :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf) { font-style: italic; }
+.chroma :is(.k, .kd, .kn, .kr, .kt, .kc, .ow, .nt, .nb, .bp) { color: var(--base0D); }
+.chroma :is(.s, .s1, .s2, .sb, .sh, .sx, .sc, .dl, .se, .si, .sr, .ss) { color: var(--base0B); }
+.chroma :is(.m, .mi, .mf, .mh, .mo, .il, .nv, .vg, .vi, .no) { color: var(--base09); }
+
+/* callouts (> [!NOTE] etc.) */
+.callout { --c: var(--base0D); margin-bottom: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--c); }
+.callout-tip { --c: var(--base0B); }
+.callout-warning { --c: var(--base0A); }
+.callout-caution { --c: var(--base09); }
+.callout-title { margin: 0; font-weight: 600; color: var(--c); }
+.callout > :last-child { margin-bottom: 0; }

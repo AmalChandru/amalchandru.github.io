@@ -1,0 +1,6 @@
+{{- /* Date + title rows. Context: a page collection. */ -}}
+<ul class="posts">
+  {{- range . }}
+  <li><time class="meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> <span><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Description }}<br>{{ . }}{{ end }}</span></li>
+  {{- end }}
+</ul>

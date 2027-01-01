@@ -1,0 +1,40 @@
+{{- /* A post: date, reading time and tags on top; contents in the sidebar (toc: false hides them). */ -}}
+{{ define "main" }}
+<article>
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      {{- if gt .ReadingTime 1 }} · {{ .ReadingTime }} minute read{{ end }}
+      {{- with .GetTerms "tags" }} ·{{ range . }} <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </p>
+  </header>
+  {{ .Content }}
+</article>
+<footer>
+  <hr>
+  <p>Something wrong, or a question? {{ partial "contact-link.html" (dict "text" "Tell me") }}.</p>
+  {{- $siblings := .CurrentSection.RegularPages }}
+  {{- $older := (where $siblings "Date" "lt" .Date).ByDate.Reverse | first 1 }}
+  {{- $newer := (where $siblings "Date" "gt" .Date).ByDate | first 1 }}
+  {{- if or $older $newer }}
+  <nav aria-label="More {{ lower .CurrentSection.Title }}">
+    <ul class="pager">
+      {{- range $older }}<li><span class="meta">Older:</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      {{- range $newer }}<li><span class="meta">Newer:</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+  </nav>
+  {{- end }}
+</footer>
+{{ end }}
+
+{{ define "aside" }}
+{{- with .Description }}<p>{{ . }}</p>{{ end }}
+{{- if and (.Params.toc | default true) (gt (len .Fragments.Headings) 0) }}
+<nav aria-labelledby="toc-title">
+  <p id="toc-title">On this page:</p>
+  {{ .TableOfContents }}
+</nav>
+{{- end }}
+{{- with .Parent }}<p><a href="{{ .RelPermalink }}">All {{ lower .Title }}</a></p>{{ end }}
+{{ end }}

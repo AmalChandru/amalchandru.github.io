@@ -1,0 +1,39 @@
+{{- /* Replaces risotto's head: per-page descriptions, canonical URLs and icons from static/icons/. */ -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- $title := cond .IsHome site.Title (printf "%s · %s" .Title site.Title) }}
+{{- $desc := or .Description (cond .IsHome site.Params.description (.Summary | plainify | strings.TrimSpace | truncate 160)) site.Params.description }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+{{- if and .IsPage .Date }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- end }}
+<meta name="twitter:card" content="summary">
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{- end }}
+<link rel="icon" type="image/svg+xml" href="{{ "icons/favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "icons/favicon-16x16.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "icons/favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ "icons/favicon-192x192.png" | relURL }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "icons/apple-touch-icon.png" | relURL }}">
+{{- /* Sidebar icons (same version and hash as the theme). */}}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+{{- /* Theme CSS, then the palette, then this site's assets/css/custom.css. */}}
+{{- $palette := printf "palettes/%s" site.Params.theme.palette }}
+{{- $parts := slice }}
+{{- range slice "colours" "typography" "layout" "header" "logo" "about" "footer" "risotto" $palette "custom" }}
+  {{- $file := printf "css/%s.css" . }}
+  {{- with resources.Get $file }}{{ $parts = $parts | append . }}{{ else }}{{ errorf "head: %s not found" $file }}{{ end }}
+{{- end }}
+{{- $css := $parts | resources.Concat "css/main.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

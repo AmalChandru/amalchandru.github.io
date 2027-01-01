@@ -1,0 +1,16 @@
+{{- /* Journals, talks and single tags: posts grouped by year. */ -}}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{- range (cond (eq .Kind "term") .Pages .RegularPages).GroupByDate "2006" }}
+<section aria-labelledby="y{{ .Key }}">
+  <h2 id="y{{ .Key }}">{{ .Key }}</h2>
+  {{ partial "post-list.html" .Pages }}
+</section>
+{{- end }}
+{{ end }}
+
+{{ define "aside" }}
+{{- with .Description }}<p>{{ . }}</p>{{ end }}
+{{- if eq .Kind "term" }}<p><a href="{{ .Parent.RelPermalink }}">All tags</a></p>{{ end }}
+{{ end }}

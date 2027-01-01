@@ -1,0 +1,21 @@
+<p>
+    {{ $pageLang := .Page.Language.Name }}
+    
+    {{ $currentPage := . }}
+    {{ $pageName := "" }}
+    {{ range .Site.Menus.main }}
+      {{ if eq ($currentPage.Permalink) (.URL | absLangURL) }}
+        {{ $pageName = .Name }}
+      {{ end }}
+    {{ end }}
+    
+    {{ range .Page.AllTranslations }}
+        {{ if eq $pageLang .Language.Name }}
+            <br/><span class="active">$ echo $LANG<br/><b>{{ .Language.Label }}</b></span><br/>
+
+        {{ else }}
+            <br/><a href="{{ .Permalink }}">export LANG={{ .Language.Label }}; ./{{ $pageName }}</a><br/>
+        {{ end }}
+    {{ end }}
+</p>
+<br /><br />

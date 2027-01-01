@@ -1,7 +1,7 @@
 baseURL = "https://amalchandran.xyz/"
 locale = "en-us"
 title = "Amal Chandran M V"
-theme = "batcave"
+theme = "risotto"
 
 enableRobotsTXT = true
 enableGitInfo = true
@@ -30,24 +30,34 @@ capitalizeListTitles = false
 [params]
   description = "Amal Chandran M V. Beep boop engineer, full-time human. Software, systems, electronics and the occasional sketch."
   author = "Amal Chandran M V"
-  footerLine = "Built from the Batcave."
   # "Ping me" / "Tell me" open an email to this address, stored base64-encoded so it
-  # never appears in plain text (here or in the HTML); main.js turns it into mailto:.
+  # never appears in plain text (here or in the HTML); assets/js/site.js turns it into mailto:.
   # To change it: printf 'you@example.com' | base64
   emailBase64 = "YW1hbHRhdGh2YUBnbWFpbC5jb20="
   # Fallback link for visitors without JavaScript.
   contact = "https://www.linkedin.com/in/amal-chandran-m-v/"
-  # Hide the "Updated" date in Lately once it is older than this many days.
-  latelyStaleDays = 90
 
-  [[params.social]]
-    name = "GitHub"
+  # Colour scheme: a file name in themes/risotto/assets/css/palettes/ (without .css).
+  [params.theme]
+    palette = "catppuccin-mocha"
+
+  # Sidebar bio.
+  [params.about]
+    title = "Amal Chandran M V"
+    description = "Beep boop engineer, full-time human. Software, systems, electronics and the occasional sketch."
+    logo_image = "icons/favicon.svg"
+
+  [[params.socialLinks]]
+    icon = "fa-brands fa-github"
+    title = "GitHub"
     url = "https://github.com/AmalChandru"
-  [[params.social]]
-    name = "LinkedIn"
+  [[params.socialLinks]]
+    icon = "fa-brands fa-linkedin"
+    title = "LinkedIn"
     url = "https://www.linkedin.com/in/amal-chandran-m-v/"
-  [[params.social]]
-    name = "RSS"
+  [[params.socialLinks]]
+    icon = "fa-solid fa-rss"
+    title = "RSS"
     url = "/journals/index.xml"
 
 [[menus.main]]

@@ -13,7 +13,6 @@ signal:
   label: Ping me
 ---
 
-By day, I build software and systems.\
-By night, Batman.
+I build software and systems.
 
-Tinkerer at heart. I particularly like tech, physics, philosophy, electronics and history, and I believe tech can make our planet a better place to thrive. I am naturally curious and easily bored.
+Tinkerer at heart. I particularly like tech, physics, philosophy, electronics and history. I believe that tech can make our planet a better place to thrive. I am naturally curious and easily bored.
