@@ -28,7 +28,7 @@ capitalizeListTitles = false
   limit = 20
 
 [params]
-  description = "Amal Chandran M V. Beep boop engineer, full-time human. Software, systems, electronics and the occasional sketch."
+  description = "Amal Chandran M V. Beep boop engineer. Full-time human. AI, Databases, Distributed Systems, Performance, Linux."
   author = "Amal Chandran M V"
   # "Ping me" / "Tell me" open an email to this address, stored base64-encoded so it
   # never appears in plain text (here or in the HTML); assets/js/site.js turns it into mailto:.
@@ -44,7 +44,7 @@ capitalizeListTitles = false
   # Sidebar bio.
   [params.about]
     title = "Amal Chandran M V"
-    description = "Beep boop engineer, full-time human. Software, systems, electronics and the occasional sketch."
+    description = "Beep boop engineer. Full-time human. AI, Databases, Distributed Systems, Performance, Linux."
     logo_image = "icons/favicon.svg"
 
   [[params.socialLinks]]
